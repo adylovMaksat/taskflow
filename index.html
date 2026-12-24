@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow — a simple task manager built with HTML, CSS and JavaScript.">
+  <title>TaskFlow | Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TaskFlow home"><span class="brand-mark">✓</span> taskflow</a>
+      <span class="today" id="today"></span>
+    </header>
+    <section class="intro">
+      <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+      <h1>Make room for<br><span>what matters.</span></h1>
+      <p class="sub">A little progress every day adds up.</p>
+    </section>
+    <section class="panel" aria-label="Task manager">
+      <form id="task-form" class="task-form">
+        <label class="sr-only" for="task-input">New task</label>
+        <input id="task-input" type="text" maxlength="90" placeholder="What needs to get done?" required>
+        <button type="submit">Add task <span aria-hidden="true">＋</span></button>
+      </form>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filter active" data-filter="all" type="button">All</button>
+          <button class="filter" data-filter="active" type="button">Active</button>
+          <button class="filter" data-filter="completed" type="button">Completed</button>
+        </div>
+        <span class="count" id="task-count">0 tasks</span>
+      </div>
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      <div id="empty-state" class="empty">
+        <div class="empty-icon">✦</div>
+        <strong>Your list is clear.</strong>
+        <span>Add a task to get started.</span>
+      </div>
+      <footer class="panel-footer">
+        <span id="remaining">0 left to do</span>
+        <button id="clear-completed" class="text-button" type="button">Clear completed</button>
+      </footer>
+    </section>
+    <p class="credit">Built with HTML · CSS · JavaScript</p>
+  </main>
+</body>
+</html>
